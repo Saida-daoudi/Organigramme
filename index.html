@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Organigramme - Goldinious Digital</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@300;400;500&display=swap');
+
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #E8C96A;
+    --gold-pale: #F5E6B8;
+    --dark: #1A1A2E;
+    --dark2: #16213E;
+    --mid: #0F3460;
+    --white: #FAFAF8;
+    --grey: #6B7280;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    min-height: 100vh;
+    padding: 40px 20px;
+  }
+
+  .page {
+    max-width: auto;
+    margin: 0 auto;
+    background: white;
+    border: 1px solid #e5e7eb;
+    border-radius: 4px;
+    padding: 48px 40px;
+    box-shadow: 0 4px 40px rgba(0,0,0,0.08);
+  }
+
+  /* HEADER */
+  .header {
+    text-align: center;
+    margin-bottom: 48px;
+    padding-bottom: 32px;
+    border-bottom: 2px solid var(--gold);
+    position: relative;
+  }
+
+  .header::before {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 2px;
+    background: var(--dark);
+  }
+
+  .logo-area {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+
+  .logo-diamond {
+    width: 36px;
+    height: 36px;
+    background: linear-gradient(135deg, var(--gold), var(--gold-light));
+    transform: rotate(45deg);
+    border-radius: 4px;
+  }
+
+  .company-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    color: var(--dark);
+    letter-spacing: 1px;
+  }
+
+  .company-name span {
+    color: var(--gold);
+  }
+
+  .subtitle {
+    font-size: 12px;
+    color: var(--grey);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+
+  .doc-title {
+    margin-top: 20px;
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    color: var(--dark2);
+    font-weight: 600;
+  }
+
+  /* CHART */
+  .chart {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+  }
+
+  /* Nodes */
+  .node {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+  }
+
+  .box {
+    border-radius: 6px;
+    padding: 14px 24px;
+    text-align: center;
+    min-width: 200px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .box-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 3px;
+  }
+
+  .box-role {
+    font-size: 11px;
+    font-weight: 400;
+    opacity: 0.75;
+    letter-spacing: 0.5px;
+  }
+
+  /* TOP — Direction Générale */
+  .box-top {
+    background: linear-gradient(135deg, var(--dark), var(--dark2));
+    color: white;
+    min-width: 240px;
+    padding: 18px 32px;
+    border: 2px solid var(--gold);
+    box-shadow: 0 4px 20px rgba(201,168,76,0.25);
+  }
+
+  .box-top .box-title { font-size: 16px; color: var(--gold-light); }
+  .box-top .box-role { font-size: 12px; color: rgba(255,255,255,0.7); }
+
+  /* LEVEL 2 — Directions */
+  .box-l2 {
+    background: var(--dark2);
+    color: white;
+    min-width: 160px;
+    border: 1.5px solid var(--gold);
+  }
+  .box-l2 .box-title { font-size: 13px; color: var(--gold-light); }
+  .box-l2 .box-role { color: rgba(255,255,255,0.65); }
+
+  /* LEVEL 3 — Départements */
+  .box-l3 {
+    background: var(--gold-pale);
+    color: var(--dark);
+    min-width: 140px;
+    border: 1.5px solid var(--gold);
+  }
+  .box-l3 .box-title { font-size: 12px; color: var(--dark2); }
+  .box-l3 .box-role { color: var(--grey); font-size: 10px; }
+
+  /* LEVEL 4 — Postes */
+  .box-l4 {
+    background: white;
+    color: var(--dark);
+    min-width: 120px;
+    border: 1px solid #d1d5db;
+    padding: 10px 16px;
+  }
+  .box-l4 .box-title { font-size: 11px; color: var(--dark2); font-weight: 500; }
+  .box-l4 .box-role { color: var(--grey); font-size: 10px; }
+
+  /* CONNECTORS */
+  .connector-v {
+    width: 2px;
+    background: var(--gold);
+    flex-shrink: 0;
+  }
+
+  .connector-v-sm { height: 20px; }
+  .connector-v-md { height: 28px; }
+
+  .row {
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 0;
+    position: relative;
+    width: 100%;
+  }
+
+  .row-inner {
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 20px;
+  }
+
+  /* Horizontal bar */
+  .hbar-wrap {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    margin-bottom: 0;
+  }
+
+  .hbar {
+    height: 2px;
+    background: var(--gold);
+    position: absolute;
+    top: 0;
+  }
+
+  /* Column with vertical connector + node */
+  .col-node {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  /* Sub-rows for level 4 */
+  .sub-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .sub-row {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+  }
+
+  /* Info line bottom */
+  .info-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 1px solid #e5e7eb;
+    font-size: 11px;
+    color: var(--grey);
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .info-bar span { display: flex; align-items: center; gap: 6px; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+  .dot-dark { background: var(--dark2); }
+  .dot-mid { background: var(--gold); }
+  .dot-light { background: var(--gold-pale); border: 1px solid var(--gold); }
+  .dot-white { background: white; border: 1px solid #d1d5db; }
+
+  /* SVG connector lines */
+  svg.lines { overflow: visible; display: block; }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="logo-area">
+      <div class="logo-diamond"></div>
+      <div class="company-name">Goldin<span>ious</span></div>
+      <div class="logo-diamond"></div>
+    </div>
+    <div class="subtitle">Agence de Communication Digitale — Marrakech</div>
+    <div class="doc-title">Organigramme Fonctionnel</div>
+  </div>
+
+  <!-- CHART -->
+  <div class="chart">
+
+    <!-- LEVEL 1: Direction Générale -->
+    <div class="node">
+      <div class="box box-top">
+        <div class="box-title">Direction Générale</div>
+        <div class="box-role">Gérant / CEO</div>
+      </div>
+    </div>
+
+    <!-- V connector -->
+    <div class="connector-v connector-v-md"></div>
+
+    <!-- Horizontal bar for 3 branches -->
+    <!-- We'll use a table-like flex approach -->
+    <div style="display:flex; flex-direction:column; align-items:center; width:100%;">
+
+      <!-- Horizontal line container -->
+      <div style="position:relative; width:72%; height:2px; background:var(--gold); margin-bottom:0;"></div>
+
+      <!-- 3 columns -->
+      <div style="display:flex; justify-content:space-between; width:72%;">
+
+        <!-- COL 1: Développement Web -->
+        <div class="col-node">
+          <div class="connector-v connector-v-md"></div>
+          <div class="box box-l2">
+            <div class="box-title">Pôle Technique</div>
+            <div class="box-role">Développement Web</div>
+          </div>
+          <div class="connector-v connector-v-sm"></div>
+          <!-- Sub horizontal -->
+          <div style="position:relative; width:110%; height:2px; background:var(--gold);"></div>
+          <div style="display:flex; gap:10px;">
+            <div class="col-node">
+              <div class="connector-v connector-v-sm"></div>
+              <div class="box box-l3">
+                <div class="box-title">Dev Front-end</div>
+                <div class="box-role">HTML / CSS / JS</div>
+              </div>
+            </div>
+            <div class="col-node">
+              <div class="connector-v connector-v-sm"></div>
+              <div class="box box-l3">
+                <div class="box-title">Dev Back-end</div>
+                <div class="box-role">Apps & API</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- COL 2: Marketing Digital -->
+        <div class="col-node">
+          <div class="connector-v connector-v-md"></div>
+          <div class="box box-l2">
+            <div class="box-title">Pôle Marketing</div>
+            <div class="box-role">Marketing Digital</div>
+          </div>
+          <div class="connector-v connector-v-sm"></div>
+          <div style="position:relative; width:110%; height:2px; background:var(--gold);"></div>
+          <div style="display:flex; gap:10px;">
+            <div class="col-node">
+              <div class="connector-v connector-v-sm"></div>
+              <div class="box box-l3">
+                <div class="box-title">SEO / SEA</div>
+                <div class="box-role">Référencement</div>
+              </div>
+            </div>
+            <div class="col-node">
+              <div class="connector-v connector-v-sm"></div>
+              <div class="box box-l3">
+                <div class="box-title">Social Media</div>
+                <div class="box-role">Community Mgmt</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- COL 3: Création & Design -->
+        <div class="col-node">
+          <div class="connector-v connector-v-md"></div>
+          <div class="box box-l2">
+            <div class="box-title">Pôle Créatif</div>
+            <div class="box-role">Design & Contenu</div>
+          </div>
+          <div class="connector-v connector-v-sm"></div>
+          <div style="position:relative; width:110%; height:2px; background:var(--gold);"></div>
+          <div style="display:flex; gap:10px;">
+            <div class="col-node">
+              <div class="connector-v connector-v-sm"></div>
+              <div class="box box-l3">
+                <div class="box-title">Design Graphique</div>
+                <div class="box-role">Branding / UI</div>
+              </div>
+            </div>
+            <div class="col-node">
+              <div class="connector-v connector-v-sm"></div>
+              <div class="box box-l3">
+                <div class="box-title">Production</div>
+                <div class="box-role">Photo / Vidéo</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Bottom level: Admin / Support (full width) -->
+    <div style="margin-top:32px; width:100%; display:flex; flex-direction:column; align-items:center;">
+      <div style="width:2px; height:24px; background:var(--gold);"></div>
+      <div style="width:55%; height:2px; background:var(--gold);"></div>
+      <div style="display:flex; justify-content:space-between; width:55%;">
+
+        <div class="col-node">
+          <div class="connector-v connector-v-sm"></div>
+          <div class="box box-l4">
+            <div class="box-title">Administration</div>
+            <div class="box-role">Comptabilité / RH</div>
+          </div>
+        </div>
+
+        <div class="col-node">
+          <div class="connector-v connector-v-sm"></div>
+          <div class="box box-l4">
+            <div class="box-title">Relation Client</div>
+            <div class="box-role">Support & Suivi</div>
+          </div>
+        </div>
+
+        <div class="col-node">
+          <div class="connector-v connector-v-sm"></div>
+          <div class="box box-l4">
+            <div class="box-title">Commercial</div>
+            <div class="box-role">Prospection & Vente</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div><!-- end chart -->
+
+  <!-- LÉGENDE -->
+  <div class="info-bar">
+    <span><span class="dot dot-dark"></span> Direction Générale</span>
+    <span><span class="dot dot-mid"></span> Pôles principaux (N2)</span>
+    <span><span class="dot dot-light"></span> Départements (N3)</span>
+    <span><span class="dot dot-white"></span> Services Support (N4)</span>
+    <span style="margin-left:auto;">📍 Imm Jawahir, Bd Allal Al Fassi, Marrakech &nbsp;|&nbsp; goldinious.com</span>
+  </div>
+
+</div>
+</body>
+</html>
